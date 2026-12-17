@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Signal Atlas · Darby Desk</title><link rel="stylesheet" href="atlas.css">
+<script src="atlas.js" defer></script><script src="view.js" defer></script>
+</head><body>
+<header><b>Darby Desk &nbsp; / &nbsp; Signals</b><span>Local session &nbsp; · &nbsp; 0.1</span></header>
+<main>
+<section class="intro"><div><h1>Signal Atlas</h1><p>Rewind the evidence. Follow a connection.</p></div>
+<div class="actions"><button id="example">Synthetic example</button><button id="save">Save view ↓</button><button id="open" class="primary">Import file ↑</button><input hidden id="file" type="file" accept=".csv,.json"></div></section>
+<div class="line"><strong id="origin"></strong><details><summary>File format &amp; privacy</summary>
+<p>Import a UTF-8 CSV or JSON array with up to 5,000 rows and 2 MiB. Use these field names in any order.</p>
+<code>id,event,recorded,title,source,tags,note</code>
+<p>Give each observation a unique text ID. Enter the event date and the date you first learned of it as YYYY-MM-DD. Separate optional tags with | or use a JSON list. Notes are optional.</p>
+<p>A successful import replaces the session. Save view exports only the matching observations as JSON, including their notes. Files stay in this browser tab. Reloading clears imported data.</p></details></div>
+<p id="message" role="alert"></p>
+<section class="chart" aria-label="Event frequency">
+<div class="charthead"><div><small>Evidence available by</small><br><input aria-label="As of date" id="date" type="date" required></div>
+<div id="summary" aria-live="polite"></div></div>
+<label for="cut" class="vis">Move through evidence dates</label><input id="cut" type="range" min="0" step="1">
+<div class="axis"><span id="start"></span><span>Availability dates</span><span id="end"></span></div>
+<div class="hist" id="bars"></div>
+<div class="axis"><span id="first"></span><span>Events per interval</span><span id="last"></span></div>
+<p id="hint">Select a bar to inspect that interval. Both the event and its first recorded date must be on or before the cutoff.</p>
+</section>
+<section class="line"><h2>Observations</h2><input id="find" type="search" aria-label="Search observations" placeholder="Find a topic, source or ID"><button id="reset">Reset filters</button></section>
+<p id="scope"></p>
+<div class="workspace"><div id="list" aria-label="Matching observations"></div><aside id="focus" aria-label="Evidence and connections"></aside></div>
+<footer>Connections reflect shared tags or the same source. They do not establish causation or forecast outcomes.</footer>
+</main></body></html>
